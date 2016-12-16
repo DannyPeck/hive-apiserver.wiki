@@ -26,6 +26,7 @@ All authenticated routes (/v1/...) require the Authorization header.
 
 #### Format
 GET /v1/users/profile
+
 Response
 ```JavaScript
 {
@@ -37,11 +38,23 @@ Response
 ```
 
 GET /v1/organizations/users
+
 Response
 ```JavaScript
-
+[
+  {
+    "_id": "5814efa0bc7a3a0cab87354f",
+    "email": "danieljpeck93@gmail.com",
+    "username": "djpeck",
+    "org_id": "585385c7b3a96a9189c64d11",
+    "role": "admin",
+    "job_title": "administrator"
+  }
+]
+```
 
 GET /v1/admin/users
+
 Response
 ```JavaScript
 {
@@ -50,9 +63,11 @@ Response
       "_id": "5814efa0bc7a3a0cab87354f",
       "email": "danieljpeck93@gmail.com",
       "username": "djpeck",
+      "org_id": "585385c7b3a96a9189c64d11",
       "password": "DennisNedry",
       "job_title": "Software Engineer",
-      "role": "user"
+      "role": "user",
+      "token": "token"
     }
   ]
 }
@@ -66,9 +81,11 @@ Response
     "_id": "5814efa0bc7a3a0cab87354f",
     "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
+    "org_id": "585385c7b3a96a9189c64d11",
     "password": "DennisNedry",
     "job_title": "Software Engineer",
-    "role": "user"
+    "role": "user",
+    "token": "token"
   }
 }
 ```
@@ -88,16 +105,17 @@ Response
 ```JavaScript
 {
   "user": {
+    "_id": "5814efa0bc7a3a0cab87354f",
+    "org_id": "585385c7b3a96a9189c64d11",
     "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Software Engineer",
-    "role": "user",
-    "_id": "5814efa0bc7a3a0cab87354f"
+    "role": "user"
   }
 }
 ```
-PUT /v1/users/:userId
+PUT /v1/admin/users/:userId
 
 ```JavaScript
 {
@@ -115,11 +133,13 @@ Response
 {
   "user": {
     "_id": "5814efa0bc7a3a0cab87354f",
+    "org_id": "585385c7b3a96a9189c64d11",
     "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Project Manager"
-    "role": "user"
+    "role": "user",
+    "token": "token"
   }
 }
 ```
