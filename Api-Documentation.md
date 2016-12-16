@@ -167,7 +167,7 @@ true or false
 POST /login
 ```JavaScript
 {
-	"username": "djpeck",
+	"email": "danieljpeck93@gmail.com",
 	"password": "DenisNedry"
 }
 ```
@@ -180,8 +180,8 @@ Response
 POST /admin/login
 ```JavaScript
 {
-	"username": "adminUsername",
-	"password": "password"
+	"email": "djpeck",
+	"password": "DenisNedry"
 }
 ```
 Response
