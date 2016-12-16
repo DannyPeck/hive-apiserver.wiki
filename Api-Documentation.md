@@ -10,30 +10,45 @@ All authenticated routes (/v1/...) require the Authorization header.
 
 ### Users
 #### Non Admin Routes
-| type   |     route          | method | Authenticated |
-|--------|--------------------|--------|---------------|
-| GET    | /v1/users          | getAll |     true      |
-| GET    | /v1/users/:user_id | getOne |     true      |
-| PUT    | /v1/users/:user_id | update |     true      |
+| type   |         route          |     method     | Authenticated |
+|--------|------------------------|----------------|---------------|
+| GET    | /v1/users/profile      | profile        |     true      |
+| GET    | /v1/organization/users | getUsersByOrg  |     true      |
 
 #### Admin Routes
-| type   |         route            | method | Authenticated |
-|--------|--------------------------|--------|---------------|
-| POST   | /v1/admin/users          | create |     true      |
-| GET    | /v1/admin/users          | getAll |     true      |
-| GET    | /v1/admin/users/:user_id | getOne |     true      |
-| PUT    | /v1/admin/users/:user_id | update |     true      |
-| DELETE | /v1/admin/users/:user_id | delete |     true      |
+| type   |         route           | method | Authenticated |
+|--------|-------------------------|--------|---------------|
+| POST   | /v1/admin/users         | create |     true      |
+| GET    | /v1/admin/users         | getAll |     true      |
+| GET    | /v1/admin/users/:userId | getOne |     true      |
+| PUT    | /v1/admin/users/:userId | update |     true      |
+| DELETE | /v1/admin/users/:userId | delete |     true      |
 
 #### Format
-GET /v1/users
+GET /v1/users/profile
+Response
+```JavaScript
+{
+  "_id": "5814efa0bc7a3a0cab87354f",
+  "email": "danieljpeck93@gmail.com",
+  "username": "djpeck",
+  "job_title": "Software Engineer"
+}
+```
+
+GET /v1/organizations/users
+Response
+```JavaScript
+
+
+GET /v1/admin/users
 Response
 ```JavaScript
 {
   "users": [
     {
       "_id": "5814efa0bc7a3a0cab87354f",
-      "email": "djpeck@iupui.edu",
+      "email": "danieljpeck93@gmail.com",
       "username": "djpeck",
       "password": "DennisNedry",
       "job_title": "Software Engineer",
@@ -42,16 +57,14 @@ Response
   ]
 }
 ```
-GET /v1/users/:user_id
-
-route: /v1/users/5814efa0bc7a3a0cab87354f
+GET /v1/admin/users/:userId
 
 Response
 ```JavaScript
 {
   "user": {
     "_id": "5814efa0bc7a3a0cab87354f",
-    "email": "djpeck@iupui.edu",
+    "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Software Engineer",
@@ -63,7 +76,7 @@ POST /v1/admin/users
 ```JavaScript
 {
    "user": {
-      "email" : "djpeck@iupui.edu",
+      "email" : "danieljpeck93@gmail.com",
       "username": "djpeck",
       "password": "DennisNedry",
       "job_title": "Software Engineer",
@@ -75,23 +88,21 @@ Response
 ```JavaScript
 {
   "user": {
-    "email": "djpeck@iupui.edu",
+    "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Software Engineer",
     "role": "user",
-    "_id": "5819e4595c6985167dddcb7d"
+    "_id": "5814efa0bc7a3a0cab87354f"
   }
 }
 ```
-PUT /v1/users/:user_id
-
-route: /v1/users/5819e4595c6985167dddcb7d
+PUT /v1/users/:userId
 
 ```JavaScript
 {
    "user": {
-      "email" : "djpeck@iupui.edu",
+      "email" : "danieljpeck93@gmail.com",
       "username": "djpeck",
       "password": "DennisNedry",
       "job_title": "Project Manager"
@@ -103,8 +114,8 @@ Response
 ```JavaScript
 {
   "user": {
-    "_id": "5819e4595c6985167dddcb7d",
-    "email": "djpeck@iupui.edu",
+    "_id": "5814efa0bc7a3a0cab87354f",
+    "email": "danieljpeck93@gmail.com",
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Project Manager"
@@ -113,7 +124,7 @@ Response
 }
 ```
 
-DELETE /v1/admin/users/:user_id
+DELETE /v1/admin/users/:userId
 
 Response
 
@@ -194,9 +205,7 @@ Response
   ]
 }
 ```
-GET /v1/organizations/:org_id
-
-route: /v1/organizations/5814efa0bc7a3a0cab87354f
+GET /v1/organizations/:orgId
 
 Response
 ```JavaScript
@@ -233,9 +242,7 @@ Response
    }
 }
 ```
-PUT /v1/organizations/:org_id
-
-route: /v1/organizations/5814efa0bc7a3a0cab87354f
+PUT /v1/organizations/:orgId
 
 ```JavaScript
 {
@@ -260,9 +267,7 @@ Response
 }
 ```
 
-DELETE /v1/admin/organizations/:org_id
-
-route: /v1/admin/organizations/5814efa0bc7a3a0cab87354f
+DELETE /v1/admin/organizations/:orgId
 
 Response
 
