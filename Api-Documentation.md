@@ -120,11 +120,7 @@ PUT /v1/admin/users/:userId
 ```JavaScript
 {
    "user": {
-      "email" : "danieljpeck93@gmail.com",
-      "username": "djpeck",
-      "password": "DennisNedry",
       "job_title": "Project Manager"
-      "role": "user"
    }
 }
 ```
@@ -180,8 +176,8 @@ Response
 POST /admin/login
 ```JavaScript
 {
-	"email": "djpeck",
-	"password": "DenisNedry"
+  "email": "djpeck",
+  "password": "DenisNedry"
 }
 ```
 Response
@@ -193,20 +189,21 @@ Response
 
 ### Organizations
 #### Non Admin Routes
-| type   |                route      | method | Authenticated |
-|--------|---------------------------|--------|---------------|
-| GET    | /v1/organizations         | getAll |     true      |
-| GET    | /v1/organizations/:org_id | getOne |     true      |
-| PUT    | /v1/organizations/:org_id | update |     true      |
+| type   |               route      |    method     | Authenticated |
+|--------|--------------------------|---------------|---------------|
+| GET    | /v1/organizations        | getAll        |     true      |
+| GET    | /v1/organizations/:orgId | getOne        |     true      |
+| PUT    | /v1/organizations/:orgId | update        |     true      |
+| GET    | /v1/organizations/users  | getUsersByOrg |     true      |
 
 #### Admin Routes
-| type   |              route              | method | Authenticated |
-|--------|---------------------------------|--------|---------------|
-| POST   | /v1/admin/organizations         | create |     true      |
-| GET    | /v1/admin/organizations         | getAll |     true      |
-| GET    | /v1/admin/organizations/:org_id | getOne |     true      |
-| PUT    | /v1/admin/organizations/:org_id | update |     true      |
-| DELETE | /v1/admin/organizations/:org_id | delete |     true      |
+| type   |              route             | method | Authenticated |
+|--------|--------------------------------|--------|---------------|
+| POST   | /v1/admin/organizations        | create |     true      |
+| GET    | /v1/admin/organizations        | getAll |     true      |
+| GET    | /v1/admin/organizations/:orgId | getOne |     true      |
+| PUT    | /v1/admin/organizations/:orgId | update |     true      |
+| DELETE | /v1/admin/organizations/:orgId | delete |     true      |
 
 #### Format
 GET /v1/organizations
@@ -239,7 +236,8 @@ Response
   }
 }
 ```
-POST /v1/admin/organizations
+PUT /v1/organizations/:orgId
+
 ```JavaScript
 {
    "organization": {
@@ -262,8 +260,8 @@ Response
    }
 }
 ```
-PUT /v1/organizations/:orgId
 
+POST /v1/admin/organizations
 ```JavaScript
 {
    "organization": {
