@@ -284,6 +284,6 @@ true or false
 | DELETE | /v1/messages/:messageId | delete |     true      |
 
 Important query parameter examples:
-GET /v1/messages?sender=username
-GET /v1/messages?receiver=username
-GET /v1/messages?org_id=org_id
+- GET /v1/messages?sender=username
+- GET /v1/messages?receiver=username
+- GET /v1/messages?org_id=org_id
