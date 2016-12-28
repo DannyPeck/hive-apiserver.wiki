@@ -13,7 +13,6 @@ All authenticated routes (/v1/...) require the Authorization header.
 | type   |         route          |     method     | Authenticated |
 |--------|------------------------|----------------|---------------|
 | GET    | /v1/users/profile      | profile        |     true      |
-| GET    | /v1/organization/users | getUsersByOrg  |     true      |
 
 #### Admin Routes
 | type   |         route           | method | Authenticated |
@@ -35,22 +34,6 @@ Response
   "username": "djpeck",
   "job_title": "Software Engineer"
 }
-```
-
-GET /v1/organizations/users
-
-Response
-```JavaScript
-[
-  {
-    "_id": "5814efa0bc7a3a0cab87354f",
-    "email": "danieljpeck93@gmail.com",
-    "username": "djpeck",
-    "org_id": "585385c7b3a96a9189c64d11",
-    "role": "admin",
-    "job_title": "administrator"
-  }
-]
 ```
 
 GET /v1/admin/users
@@ -194,7 +177,6 @@ Response
 | GET    | /v1/organizations        | getAll        |     true      |
 | GET    | /v1/organizations/:orgId | getOne        |     true      |
 | PUT    | /v1/organizations/:orgId | update        |     true      |
-| GET    | /v1/organizations/users  | getUsersByOrg |     true      |
 
 #### Admin Routes
 | type   |              route             | method | Authenticated |
@@ -227,7 +209,7 @@ GET /v1/organizations/:orgId
 Response
 ```JavaScript
 {
-  {
+  "organization": {
      "_id": "5814efa0bc7a3a0cab87354f",
      "name": "test-org",
      "location": "Indianapolis, IN",
@@ -290,3 +272,18 @@ DELETE /v1/admin/organizations/:orgId
 Response
 
 true or false
+
+### Messages
+#### Routes
+| type   |          route          | method | Authenticated |
+|--------|-------------------------|--------|---------------|
+| POST   | /v1/messages            | create |     true      |
+| GET    | /v1/messages            | getAll |     true      |
+| GET    | /v1/messages/:messageId | getOne |     true      |
+| PUT    | /v1/messages/:messageId | update |     true      |
+| DELETE | /v1/messages/:messageId | delete |     true      |
+
+Important query parameter examples:
+GET /v1/messages?sender=username
+GET /v1/messages?receiver=username
+GET /v1/messages?org_id=org_id
